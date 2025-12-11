@@ -1,0 +1,90 @@
+ .bordureComplet {
+     border: 1px solid black;
+
+     padding: 3px;
+     /* Ajoute de l'espace dans les cellules */   
+ }
+
+ .tableauAvecBordure {
+     border-collapse: collapse;
+     /* Fait que les bordures se touchent */
+     width: 100%;
+ }
+
+
+ .tableSansBordure {
+     /* 1. Assurez-vous d'utiliser 100% de la largeur si nécessaire */
+    width: 100%; 
+    
+    /* 2. Retire les bordures doubles et l'espace par défaut */
+    border-collapse: collapse;
+    
+    /* 3. IMPORTANT : Retire la bordure par défaut du tableau lui-même */
+    border: none;
+ }
+
+ .bordureBas {
+
+    /* Définit l'épaisseur, le style et la couleur de la bordure inférieure */
+    border-bottom: 1px solid #060101;
+    padding: 8px;
+ }
+
+ .texte_centrer {
+    text-align: center;   
+    vertical-align: middle;
+ }
+
+/* texte vertical (rotation) */
+.vertical-text {
+    writing-mode: vertical-rl;
+    transform: rotate(360deg); /* pour que le texte lise vers le bas */
+    white-space: nowrap;
+}
+
+ .colonne-80 {
+    /* Définition de la largeur de la colonne */
+    width: 80%; 
+}
+
+
+.colonne-20 {
+    /* Définition de la largeur de la colonne */
+    width: 20%; 
+}
+
+.entete-conteneur {
+    /* Active le mode Flexbox pour aligner les enfants */
+    display: flex;
+    /* Centre les éléments verticalement l'un par rapport à l'autre */
+    align-items: center;
+    /* Optionnel : ajoute un petit espace entre l'image et le titre */
+    /*gap: -20%;*/
+    justify-content: space-around;
+}
+
+/* Optionnel : pour ajuster la marge par défaut du <h2> */
+.entete-conteneur h2 {
+    margin: 0;   
+    flex-grow: 1;
+    margin-left: -6.5%;
+   /* margin-left: 29.5%; 
+     Assurez-vous d'annuler tout centrage automatique qui pourrait être hérité du parent 
+    text-align: left;*/
+}
+
+.TimesNew {
+    font-family: 'Times New Roman', Times, serif; font-size: 12pt; 
+}
+
+.candara {
+    font-family: Candara, Calibri, sans-serif; font-size: 12pt; 
+}
+
+.gras {
+    font-weight: bold;
+}
+
+.reduire_colonne_table{
+    table-layout: fixed;
+}
