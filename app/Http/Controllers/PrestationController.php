@@ -16,6 +16,8 @@ class PrestationController extends Controller
         $employe = Employe::with('pointages')->find(2);
        // dd($employe);
       
-        return view('prestation', compact('employe'));
+       // return view('prestation', compact('employe'));
+       // return view('brouillonPrestation');
+       return view('prestation2', compact('employe'));
     }
 }

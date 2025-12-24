@@ -36,7 +36,12 @@ class EmployeSeeder extends Seeder
             DB::table('pointages')->insert([
                 'employe_id' => 3,
                 'date_pointage' => $start->toDateString(),
-                'code_pointage' => '98',
+                'code_pointage' => DB::raw("
+                    CASE
+                        WHEN strftime('%w', date_pointage) = '0' THEN '03'
+                        ELSE '98'
+                    END
+                "),
                 'created_at' => now(),
                 'updated_at' => now()
             ]);

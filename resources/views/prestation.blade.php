@@ -25,7 +25,7 @@
             <thead>
                 <tr>
                     @forelse ($employe->pointages as $pointage)
-                        <th class="bordureComplet vertical-text">{{ \Carbon\Carbon::parse($pointage->date_pointage)->format('d/m') }}</th>
+                        <th class="bordureComplet vertical-text">{{ \Carbon\Carbon::parse($pointage->date_pointage)->format('d / m') }}</th>
                     @empty
                         {{ 'aucun  pointage' }}
                     @endforelse

@@ -1,6 +1,5 @@
  .bordureComplet {
-     border: 1px solid black;
-
+     border: 1px solid gray;
      padding: 3px;
      /* Ajoute de l'espace dans les cellules */   
  }
@@ -88,3 +87,57 @@
 .reduire_colonne_table{
     table-layout: fixed;
 }
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.box {
+  flex: 1 1 180px; /* largeur flexible */
+  min-width: 30px;
+  border: 1px solid #333;
+  padding: 8px;  
+  font-family: 'Times New Roman', Times, serif; 
+  font-size: 12pt; 
+  overflow-wrap: break-word;
+  transition: all 0.2s ease;
+}
+
+/* Mode lettres verticales */
+.box.vertical span {
+  display: block;
+  line-height: 1.2;
+}
+
+
+#container2 {
+  /*displaymmm: flex;*/
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 95%;
+  /*box-sizing: border-box;*/
+  overflow-x: hidden; /* sécurité */  
+  margin: auto;
+  
+}
+
+.box2 {
+  flex: 1 1 180px;
+  min-width: 0; /* IMPORTANT */
+  border: 1px solid #333;
+  padding: 8px;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 12pt;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.jour-special {
+    background-color: #f8d7da; /* rouge clair */
+    color: #721c24;
+}
+
