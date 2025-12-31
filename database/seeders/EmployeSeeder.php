@@ -31,6 +31,7 @@ class EmployeSeeder extends Seeder
         $start = Carbon::create(2025, 10, 21); // 21 octobre 2025
         $end = Carbon::create(2025, 11, 26);   // 26 novembre 2025
 
+        /*
         while ($start->lte($end)){
             
             DB::table('pointages')->insert([
@@ -47,6 +48,24 @@ class EmployeSeeder extends Seeder
             ]);
             $start->addDay();
         }
+        */
+        $now = now();
+        $rows = [];
+        $libelle = ['erere','JOURS OUVRABLES', 'CONGÉ', 'GRATIFICATION', 'DIMANCHE', 
+        'C. DIM ET J.F', 'FIN CARRIЀRE', 'PRÉAVIS', 'RP', 'INDEMNITÉ DE LOGEMENT', 
+        'PRIME ENERGETIQUE', 'JOUR FERIÉ NON PRESTÉ', 'JOUR FERIÉ PRESTÉ',
+        'ABSENCE NON AUTORISÉE', 'ABSENCE AUTORISÉE'];
+
+        for ($i = 1; $i < 15; $i++) {
+            $rows[] = [
+                'libelle'    => $libelle[$i],
+                'ordre'      => $i,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ];
+        }
+
+        DB::table('rubriques')->insert($rows);
 
     }
 }

@@ -27,6 +27,7 @@
     /* Définit l'épaisseur, le style et la couleur de la bordure inférieure */
     border-bottom: 1px solid #060101;
     padding: 8px;
+    padding-bottom: 0;
  }
 
  .texte_centrer {
@@ -74,6 +75,10 @@
 
 .TimesNew {
     font-family: 'Times New Roman', Times, serif; font-size: 12pt; 
+}
+
+.TimesNew11 {
+    font-family: 'Times New Roman', Times, serif; font-size: 11pt; 
 }
 
 .candara {
@@ -137,7 +142,6 @@
 }
 
 .jour-special {
-    background-color: #f8d7da; /* rouge clair */
-    color: #721c24;
+    background-color: #8d8989; /* rouge clair */    
 }
 

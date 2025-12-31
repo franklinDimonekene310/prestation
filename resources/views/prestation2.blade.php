@@ -23,20 +23,7 @@
     </div>
     
     <div id="container2">
-        @php
-            $joursFeries = [
-                '01-01',
-                '04-01',
-                '16-01',
-                '17-01',
-                '06-04',
-                '01-05',
-                '16-05',
-                '30-06',
-                '01-08',
-                '25-12',
-            ];
-        @endphp
+        
         <table class="tableauAvecBordure reduire_colonne_table">
             <thead>
                 <tr>
@@ -48,7 +35,7 @@
                             $estDimanche = $date->isSunday();
                             $estFerie = in_array($jourMois, $joursFeries);
                         @endphp
-                        {{-- <th class="box2 bordureComplet texte_centrer">{{ \Carbon\Carbon::parse($pointage->date_pointage)->format('d / m') }}</th> --}}
+                        
                         <th class="box2 bordureComplet texte_centrer 
                             {{ ($estDimanche || $estFerie) ? 'jour-special' : '' }}">
                             {{ $date->format('d / m') }}
@@ -61,7 +48,19 @@
             <tbody>
                 <tr>
                     @forelse ($employe->pointages as $pointage)                        
-                         <td class="box2 bordureComplet texte_centrer">{{ $pointage->code_pointage }}</td>
+                        
+                        @php
+                            $date = \Carbon\Carbon::parse($pointage->date_pointage);
+                            $jourMois = $date->format('d-m');
+
+                            $estDimanche = $date->isSunday();
+                            $estFerie = in_array($jourMois, $joursFeries);
+                        @endphp
+
+                        <td class="box2 bordureComplet texte_centrer 
+                            {{ ($estDimanche || $estFerie) ? 'jour-special' : '' }}">
+                            {{ $pointage->code_pointage }}
+                        </td>
                     @empty
                         {{ 'aucun  pointage' }}
                     @endforelse
@@ -70,12 +69,14 @@
         </table>
         <br><br>
         <table class="tableSansBordure">
-            @for ($i = 1; $i < 5; $i++)
+            @forelse ($rubriques as $rubrique)
                 <tr class="bordureBas">
-                    <td class="bordureBas colonne-20">INDEMNITE DE LOGEMENT</td>
+                    <td class="bordureBas colonne-20 TimesNew11">{{ $rubrique->libelle }}</td>
                     <td class="bordureBas colonne-80">informations </td>
                 </tr>
-            @endfor
+            @empty
+                        {{ 'aucune rubrique' }}
+            @endforelse
         </table>
     </div>
    
